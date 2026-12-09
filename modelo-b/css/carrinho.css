@@ -1,0 +1,47 @@
+/* Gaveta do pedido, aviso e WhatsApp flutuante (padrão Connect). Variáveis por site: --pc-tinta, --pc-acc, --pc-papel, --pc-linha, --pc-fonte */
+:root{--pc-tinta:#161616;--pc-acc:#2f5a5a;--pc-papel:#fff;--pc-linha:#e6e6e4;--pc-mut:#6b6b6b;--pc-verde:#1fae55;--pc-verde-esc:#178a43;--pc-fonte:inherit}
+html.gv-aberta{overflow:hidden}
+.gv-fundo{position:fixed;inset:0;background:rgba(15,15,20,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.gv-fundo.on{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--pc-papel);color:var(--pc-tinta);font-family:var(--pc-fonte);z-index:90;transform:translateX(104%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;display:flex;flex-direction:column;box-shadow:-24px 0 60px -24px rgba(0,0,0,.4);border-radius:22px 0 0 22px}
+.gaveta.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.gv-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:20px 22px 16px;border-bottom:1px solid var(--pc-linha)}
+.gv-topo h2{white-space:nowrap;margin:0;font-size:1.55rem;line-height:1.1;font-weight:700;letter-spacing:-.01em;text-transform:none}
+.gv-acoes{display:flex;align-items:center;gap:4px}
+.gv-limpar{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 12px;border-radius:999px;color:var(--pc-mut);font:600 .86rem var(--pc-fonte);cursor:pointer;transition:color .2s,background .2s}
+.gv-limpar:hover{color:#b3261e;background:#fcedec}.gv-limpar[hidden],.gv-whats[hidden]{display:none}
+.gv-fechar{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.gv-fechar:hover{background:var(--pc-linha)}
+.gv-corpo{flex:1;overflow:auto;padding:8px 22px 18px}
+.gv-vazio{display:grid;gap:6px;text-align:center;color:var(--pc-mut);padding:44px 12px}.gv-vazio b{color:var(--pc-tinta);font-size:1.05rem}
+.gv-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--pc-linha)}
+.gv-nome{font-weight:600;font-size:.95rem;line-height:1.3}
+.gv-qtd{display:inline-flex;align-items:center;border:1.5px solid var(--pc-linha);border-radius:999px;overflow:hidden}
+.gv-qtd button{width:32px;height:32px;border:0;background:none;color:inherit;font-size:1.1rem;cursor:pointer}.gv-qtd button:hover{background:var(--pc-linha)}
+.gv-qtd span{min-width:26px;text-align:center;font-weight:600;font-size:.92rem}
+.gv-tirar{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--pc-mut);cursor:pointer}.gv-tirar:hover{background:#f3dada;color:#8a1c1c}
+.gv-dados{border-top:1px solid var(--pc-linha);margin-top:14px;padding-top:16px}.gv-dados h3{margin:0 0 6px;font-size:1.1rem;font-weight:700}
+.gv-campo{display:grid;gap:4px;margin-top:10px}.gv-campo label{font-size:.84rem;font-weight:600}
+.gv-campo input,.gv-campo textarea{width:100%;font:400 1rem var(--pc-fonte);padding:.75em .9em;border:1.5px solid var(--pc-linha);border-radius:12px;background:#fff;color:inherit;transition:border-color .2s,box-shadow .2s}
+.gv-campo input:focus,.gv-campo textarea:focus{outline:none;border-color:var(--pc-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc-acc) 16%,transparent)}
+.gv-campo input[aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 4px rgba(179,38,30,.1)}
+.gv-erro{display:block;min-height:1.1em;font-size:.78rem;line-height:1.3;color:#b3261e;font-weight:600}
+.gv-hp{position:absolute;left:-9999px;opacity:0}
+.gv-lgpd{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:.84rem;line-height:1.4;color:var(--pc-mut)}.gv-lgpd input{margin-top:3px;accent-color:var(--pc-acc)}
+.gv-pe{display:grid;gap:10px;padding:16px 22px 20px;border-top:1px solid var(--pc-linha);background:#fff;border-radius:0 0 0 22px}
+.gv-whats{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pc-verde);color:#fff;border:0;border-radius:999px;padding:1em 1.4em;font:700 1rem var(--pc-fonte);text-decoration:none;cursor:pointer;box-shadow:0 14px 28px -14px rgba(31,174,85,.9);transition:background .2s,transform .2s}
+.gv-whats:hover{background:var(--pc-verde-esc);transform:translateY(-1px)}.gv-n{font-weight:600;opacity:.85}
+.gv-cont{background:#fff;color:var(--pc-tinta);border:1.5px solid var(--pc-linha);border-radius:999px;padding:.85em 1.2em;font:600 .95rem var(--pc-fonte);cursor:pointer;text-align:center}.gv-cont:hover{border-color:var(--pc-tinta)}
+.gv-ok{flex:1;display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:30px 28px}.gv-ok[hidden]{display:none}
+.gv-ok-i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#dff5ea;color:#14714a}.gv-ok h3{margin:0;font-size:1.5rem}.gv-ok p{margin:0;color:var(--pc-mut);max-width:30ch}
+.gv-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:var(--pc-tinta);color:#fff;padding:12px 14px 12px 18px;border-radius:999px;font:600 .92rem var(--pc-fonte);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.23,1,.32,1);z-index:120}
+.gv-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.gv-toast button{background:var(--pc-verde);color:#fff;border:0;border-radius:999px;padding:.4em 1em;font:700 .88rem var(--pc-fonte);white-space:nowrap;cursor:pointer}
+#qtd.pulo{animation:pc-pulo .4s cubic-bezier(.23,1,.32,1)}@keyframes pc-pulo{40%{transform:scale(1.35)}}
+/* WhatsApp flutuante redondo */
+.whats-fixo{position:fixed;right:20px;bottom:20px;z-index:40;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--pc-verde);color:#fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);transition:transform .25s,background .2s}
+.whats-fixo svg{width:30px;height:30px}.whats-fixo:hover{background:var(--pc-verde-esc);transform:scale(1.06)}
+@media (max-width:520px){.gv-lt{display:none}.gv-limpar{padding:8px 10px}.gaveta{border-radius:0}.gv-pe{border-radius:0}.gv-toast{bottom:90px}}
+@media (prefers-reduced-motion:reduce){.gaveta,.gv-fundo,.gv-toast,.whats-fixo{transition:none}#qtd.pulo{animation:none}}
+.gv-campo input[type=checkbox]{width:auto;padding:0;box-shadow:none}
+.gv-dados .gv-campo label{margin:0}
+.gv-pe[hidden],.gv-corpo[hidden]{display:none}

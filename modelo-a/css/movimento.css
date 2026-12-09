@@ -1,0 +1,89 @@
+/* Movimento no padrão da connectchannelssolutions.com.br/sites/ (curvas, tempos e efeitos).
+   Tudo fica escondido só com html.mv, que o script liga. Sem script ou com "reduzir movimento", tudo aparece parado. */
+@property --mv-g{syntax:"<color>";inherits:false;initial-value:rgba(0,0,0,0)}
+@property --ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  --mv-ease:cubic-bezier(.23,1,.32,1);
+  --mv-ease-io:cubic-bezier(.77,0,.175,1);
+  --mv-brilho:rgba(0,85,138,.09);
+  --mv-anel:conic-gradient(from var(--ring-angle),#00558A,#55B456,#2E86C1,#00558A);
+}
+
+/* 1. Palavras dos títulos sobem por uma máscara */
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .02em .1em;margin:-.14em -.02em -.1em}
+.mw-i{display:inline-block}
+html.mv .mw-i{transform:translateY(110%);transition:transform 1s var(--mv-ease);transition-delay:var(--d,0ms)}
+html.mv .mv-in .mw-i,html.mv .mv-in.mw-i{transform:none}
+
+/* 2. Entrada dos blocos e dos cards */
+html.mv .rev{opacity:0;transform:translateY(28px);transition:opacity .9s var(--mv-ease),transform .9s var(--mv-ease);transition-delay:var(--d,0ms)}
+html.mv .rev.mv-card{transform:translateY(24px);filter:blur(6px);transition:opacity .8s var(--mv-ease),transform .8s var(--mv-ease),filter .8s var(--mv-ease);transition-delay:var(--d,0ms)}
+html.mv .rev.mv-in{opacity:1;transform:none;filter:none}
+html.mv .rev.mv-in.mv-pos{transition-delay:0ms}
+
+/* 3. Traço das etiquetas (eyebrow) cresce */
+html.mv .eyebrow::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s var(--mv-ease) .15s}
+html.mv .eyebrow.mv-in::before{transform:scaleX(1)}
+
+/* 4. Brilho que segue o mouse nos cards */
+.mv-brilho{--mv-g:rgba(0,0,0,0);background-color:#fff;background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--mv-g),transparent 45%);transition:--mv-g .5s ease}
+.mv-brilho:hover{--mv-g:var(--mv-brilho)}
+
+/* 5. Inclinação 3D dos cards */
+html.mv .mv-tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .45s var(--mv-ease),box-shadow .3s,opacity .8s var(--mv-ease),filter .8s var(--mv-ease)}
+html.mv .mv-tilt:hover{--ty:-4px}
+html.mv .rev.mv-tilt:not(.mv-in){transform:translateY(24px)}
+
+/* 6. Título do card anda ao passar o mouse */
+.mv-card h3{transition:translate .5s var(--mv-ease)}
+.mv-card:hover h3{translate:6px 0}
+
+/* 7. Botões magnéticos e seta que desliza */
+html.mv .btn,html.mv .lista-btn{transform:translate(var(--bx,0px),var(--by,0px)) scale(var(--bs,1));transition:transform .35s var(--mv-ease),background .2s,color .2s,border-color .2s,box-shadow .2s}
+html.mv .btn.mv-mag,html.mv .lista-btn.mv-mag{transition:transform .12s linear,background .2s,color .2s,border-color .2s,box-shadow .2s}
+html.mv .btn:active,html.mv .lista-btn:active{--bs:.97}
+.btn svg:last-child{transition:translate .3s var(--mv-ease)}
+.btn:hover svg:last-child{translate:4px 0}
+
+/* 8. Anel que gira uma vez no card em destaque */
+.mv-anel{position:relative}
+.mv-anel::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:var(--mv-anel);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+html.mv .mv-anel.mv-in::before{animation:mvAnel 2.2s cubic-bezier(.65,0,.35,1) .6s 1 both}
+@keyframes mvAnel{from{--ring-angle:0deg}to{--ring-angle:360deg}}
+
+/* 9. Check desenhado */
+.mv-check{position:absolute;left:0;top:.2em;width:20px;height:20px}
+.mv-check circle{fill:var(--mv-check-fundo,#E6F4E6)}
+.mv-check path{fill:none;stroke:var(--mv-check-cor,#2F7D33);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:0}
+html.mv .mv-check path{stroke-dashoffset:14;transition:stroke-dashoffset .35s var(--mv-ease);transition-delay:var(--d,0ms)}
+html.mv .mv-in .mv-check path{stroke-dashoffset:0}
+
+/* 10. Palavras que acendem com a rolagem */
+.mv-ac{transition:opacity .15s linear}
+
+/* 11. Fio que enche com a rolagem */
+.mv-fio{position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--azul,#00558A),var(--verde,#55B456));transform-origin:left center;transform:scaleX(var(--p,0));border-radius:3px;pointer-events:none}
+html.mv [data-etapa]{transition:opacity .8s var(--mv-ease),translate .8s var(--mv-ease)}
+html.mv [data-fio]:not(.mv-fim) [data-etapa]:not(.mv-on){opacity:.35;translate:16px 0}
+
+/* 12. Topo some ao descer e volta ao subir */
+header.nav{transition:transform .45s var(--mv-ease),border-color .2s,box-shadow .2s}
+header.nav.mv-oculto{transform:translateY(-130%)}
+
+/* 13. Flutuação (Vitória e selos) */
+@keyframes mvFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mv-flutua{animation:mvFlutua 5s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .mv-flutua{animation:none}
+  .mv-card h3,.btn svg:last-child{transition:none}
+  header.nav.mv-oculto{transform:none}
+}
+
+/* títulos esperam a divisão em palavras; se o script falhar, mv-tudo mostra tudo */
+html.mv main :is(h1,h2):not(.mv-split){visibility:hidden}
+html.mv-tudo main :is(h1,h2){visibility:visible}
+html.mv-tudo .rev,html.mv-tudo .mw-i{opacity:1!important;transform:none!important;filter:none!important}
+html.mv .lista-check li::before{visibility:hidden}
+html.mv-tudo .mv-check path{stroke-dashoffset:0!important}
+.tempo>.mv-fio{top:14px}

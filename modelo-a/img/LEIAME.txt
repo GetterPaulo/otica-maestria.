@@ -1,0 +1,12 @@
+PADRÃO DAS FOTOS (para a Mônica)
+- Óculos: formato horizontal 4:3 (ex.: 1600 x 1200 px), JPG ou WebP, até 300 KB.
+- Fachadas das lojas: também 4:3.
+- Fundo claro e neutro (branco/areia), óculos centralizado, luz suave, mesma distância em todas.
+- Nome do arquivo: modelo-01.jpg (frente) e modelo-01-b.jpg (detalhe, aparece ao passar o mouse).
+- Depois, é só indicar o arquivo em js/produtos.js no campo "fotos" (e em js/config.js, campo "foto", para as lojas).
+- Hoje o site usa espaços "foto em breve": nenhuma imagem real ou de terceiros foi colocada.
+
+FOTOS ATUAIS = DEMONSTRAÇÃO (Wikimedia Commons, licença livre). Ver CREDITOS.txt.
+Para trocar: salve a foto real com o MESMO nome (ex.: prod-01.jpg, hero.jpg) ou aponte o novo arquivo em js/produtos.js e js/config.js.
+Tamanhos usados: hero 1920x1080, campanhas 1600x900, produtos 1000x1000 (quadrado), galeria 800 a 1000 quadrado.
+VÍDEO: video/hero.mp4 é uma montagem das fotos de demonstração (16 s, sem áudio). Troque pelo vídeo real mantendo o nome ou editando js/config.js. Fotos loja-1/loja-2 também são de demonstração (loja-2 tem decoração de Halloween).

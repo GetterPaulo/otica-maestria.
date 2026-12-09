@@ -1,0 +1,6 @@
+.marca-cli{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;color:var(--indigo)}
+.marca-cli b{color:var(--violeta);font-weight:800}
+.avista strong.pend{font-size:1.9rem;color:var(--mag-claro)}
+.vid{display:block;width:100%;max-width:900px;margin-top:24px;border-radius:22px;border:1px solid var(--linha);background:#000;box-shadow:var(--sombra)}
+.cred{margin-top:10px;font-size:.84rem;color:var(--tinta-3)}
+@media (max-width:560px){.marca-cli{font-size:1.05rem}}
