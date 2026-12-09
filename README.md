@@ -28,16 +28,17 @@ O envio ao Connect só funciona com o servidor de pedido (abaixo); sem ele, o Wh
 - Variáveis (nunca no navegador nem no Git): `CONNECT_WORKFLOWS_URL`, `CONNECT_WORKFLOWS_TOKEN`, `ORIGENS_PERMITIDAS` (origens do site, separadas por vírgula).
 - Opções: Cloudflare Worker (`worker/`, `npx wrangler secret put ...` e `npx wrangler deploy`) ou função serverless da Vercel (`modelo-*/api/pedido.js` + `vercel.json` com os cabeçalhos de segurança).
 
-## Publicar (Cloudflare Pages)
-Um único projeto serve tudo no endereço `https://otica-maestria.pages.dev`:
+## Publicar (Cloudflare)
+Um único projeto da Cloudflare (Workers com arquivos estáticos, o formato novo das Pages) serve tudo no endereço `https://otica-maestria.getterpaulo.workers.dev`:
 `/` é a proposta, `/modelo-a/` e `/modelo-b/` são os modelos.
 
 ```
 bash scripts/montar.sh
-npx wrangler pages deploy site --project-name otica-maestria --branch main
+npx wrangler deploy
 ```
 - `scripts/montar.sh` copia `proposta/`, `modelo-a/` e `modelo-b/` para a pasta `site/` (que não vai para o Git) e junta `publicar/_headers` (cabeçalhos de segurança no formato da Cloudflare) e `publicar/robots.txt` (fora do Google).
 - Na demonstração o carrinho manda o pedido só pelo WhatsApp (`endpointPedido: ""` em `js/config.js`). Para gravar no Connect, publicar o servidor de pedido (`worker/` ou `api/`) e voltar `endpointPedido` para `/api/pedido`.
+- `wrangler.jsonc` na raiz manda publicar a pasta `site/`. Atenção: o Wrangler 4 transforma `pages project create` num Worker e escolhe sozinho a pasta (escolheu `modelo-a`); por isso a pasta está fixa nesse arquivo.
 - Testar antes: `npx wrangler pages dev site --port 8790` (respeita o `_headers`, diferente do `python -m http.server`).
 
 ## Por que os links não abriam para a cliente

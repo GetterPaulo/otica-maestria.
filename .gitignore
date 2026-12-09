@@ -5,3 +5,7 @@ node_modules/
 .vercel/
 *.zip
 site/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
