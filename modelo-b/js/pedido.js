@@ -139,7 +139,7 @@
     var texto = "Olá! Pedido " + num + "\nNome: " + nome + "\n" + cart.map(function (i) { return "- " + i.q + "x " + i.nome; }).join("\n") + (obs ? "\nObs: " + obs : "");
     var url = WA + "?text=" + encodeURIComponent(texto);
     try { window.open(url, "_blank", "noopener"); } catch (e) {}
-    fetch(L.endpointPedido, { method: "POST", headers: { "Content-Type": "application/json" },
+    if (L.endpointPedido) fetch(L.endpointPedido, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ numero: num, nome: nome, telefone: tel, itens: cart, obs: obs, site: hp.value }) }).catch(function () {});
     cart = []; salvar(); form.reset(); okL.href = url; corpo.hidden = true; pe.hidden = true; ok.hidden = false; okL.focus();
   });

@@ -4,7 +4,7 @@ window.LOJA = {
   slogan: "Valorizando a sua imagem",
   whatsapp: "553130191563", // [CONFIRMAR] número oficial (55 + DDD + número)
   instagram: "https://www.instagram.com/otica_maestriaa/",
-  endpointPedido: "/api/pedido",
+  endpointPedido: "", // vazio na demonstração: o pedido vai só pelo WhatsApp. Com o servidor de pedido no ar, usar "/api/pedido"
   chave: "pedidoB", prefixo: "MB", // usados pelo carrinho (js/pedido.js)
   hero: { foto: "img/hero.jpg", alt: "Mulher de chapéu e óculos de sol na praia (foto de demonstração)" },
   banners: [

@@ -6,7 +6,7 @@ window.LOJA = {
   whatsapp: "553130191563",
   instagram: "https://www.instagram.com/otica_maestriaa/",
   horario: "[PREENCHER] horário de funcionamento",
-  endpointPedido: "/api/pedido",
+  endpointPedido: "", // vazio na demonstração: o pedido vai só pelo WhatsApp. Com o servidor de pedido no ar, usar "/api/pedido"
   chave: "pedido", prefixo: "MA", // usados pelo carrinho (js/pedido.js)
   // A Ótica Maestria tem 2 lojas. "foto" é a fachada (4:3). pendente:true mostra "dados a confirmar".
   // Mídia de campanha. Hoje vazia: aparecem espaços "foto em breve". Preencha com arquivos de img/ e video/ (ver img/LEIAME.txt).
