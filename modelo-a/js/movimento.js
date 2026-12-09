@@ -109,7 +109,11 @@
       if (li.querySelector(".mv-check")) return;
       const pos = [...li.parentElement.children].indexOf(li);
       li.style.position = "relative";
-      li.insertAdjacentHTML("afterbegin", `<svg class="mv-check" viewBox="0 0 20 20" aria-hidden="true" style="--d:${150 + pos * 60}ms"><circle cx="10" cy="10" r="10"/><path d="M5.8 10.3l2.7 2.7 5.6-6"/></svg>`);
+      const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), c = document.createElementNS(NS, "circle"), p = document.createElementNS(NS, "path");
+      svg.setAttribute("class", "mv-check"); svg.setAttribute("viewBox", "0 0 20 20"); svg.setAttribute("aria-hidden", "true");
+      svg.style.setProperty("--d", (150 + pos * 60) + "ms"); // via JavaScript, aceito pela regra de segurança (CSP)
+      c.setAttribute("cx", "10"); c.setAttribute("cy", "10"); c.setAttribute("r", "10"); p.setAttribute("d", "M5.8 10.3l2.7 2.7 5.6-6");
+      svg.append(c, p); li.prepend(svg);
       li.classList.add("mv-com-check");
       io.observe(li.parentElement);
     });

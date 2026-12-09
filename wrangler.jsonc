@@ -1,0 +1,10 @@
+{
+  // Publicação na Cloudflare (Workers com arquivos estáticos).
+  // Antes de publicar: bash scripts/montar.sh   Depois: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "otica-maestria",
+  "compatibility_date": "2026-11-19",
+  "assets": {
+    "directory": "site"
+  }
+}
